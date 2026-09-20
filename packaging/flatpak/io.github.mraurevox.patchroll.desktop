@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Patchroll
+Comment=Track patch notes from your Steam library
+Exec=mraurevox-patchroll
+Icon=io.github.mraurevox.patchroll
+Terminal=false
+Type=Application
+Categories=Utility;Game;
+StartupNotify=true

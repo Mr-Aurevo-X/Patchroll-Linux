@@ -1,0 +1,41 @@
+{
+  "app-id": "io.github.mraurevox.patchroll",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "49",
+  "sdk": "org.gnome.Sdk",
+  "command": "mraurevox-patchroll",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--filesystem=xdg-config/Mr-Aurevo-X:create",
+    "--filesystem=xdg-data/Steam:ro",
+    "--filesystem=/run/media:ro",
+    "--filesystem=/mnt:ro",
+    "--filesystem=/media:ro",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "modules": [
+    {
+      "name": "patchroll",
+      "buildsystem": "simple",
+      "build-commands": [
+        "find . -type d -name __pycache__ -prune -exec rm -rf {} +",
+        "install -d ${FLATPAK_DEST}/share/patchroll ${FLATPAK_DEST}/share/suite_common",
+        "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/patchroll/",
+        "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
+        "install -Dm755 packaging/flatpak/mraurevox-patchroll.in ${FLATPAK_DEST}/bin/mraurevox-patchroll",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.patchroll.desktop",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.patchroll.metainfo.xml",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.patchroll.png"
+      ],
+      "sources": [
+        { "type": "dir", "path": "." },
+        { "type": "dir", "path": "../../infra/suite_common", "dest": "suite_common" }
+      ]
+    }
+  ]
+}
