@@ -10,6 +10,7 @@ _CFG = base.ReleaseConfig(
     version_file=Path(__file__).resolve().parents[1] / "VERSION",
     installed_version_path=Path("/app/share/patchroll/VERSION"),
     user_agent="Patchroll",
+    release_repo="Mr-Aurevo-X/Patchroll-Linux",
 )
 
 
