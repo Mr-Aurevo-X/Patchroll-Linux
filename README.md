@@ -1,5 +1,7 @@
 # Patchroll
 
+> **Beta** — this app is still in beta: expect bugs and changes. Please report issues.
+
 Patch notes and news for the games installed in your Steam library.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Patchroll-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Patchroll-Linux/releases)
