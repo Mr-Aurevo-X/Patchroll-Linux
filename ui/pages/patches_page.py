@@ -6,7 +6,7 @@ import threading
 from gi.repository import Adw, GLib, Gtk
 
 from core import i18n
-from core.patches import fetch_all_news
+from core.patches import FetchResult, fetch_all_news
 from suite_common.compat import open_external_uri
 from suite_common.steam_library import list_steam_games
 from suite_common.steam_status_widget import steam_status_label
@@ -87,7 +87,10 @@ class PatchesPage(Gtk.Box):
             self._list.remove(child)
 
         def work():
-            return fetch_all_news()
+            try:
+                return fetch_all_news()
+            except Exception as exc:  # noqa: BLE001 — never leave the spinner running
+                return FetchResult(errors=[str(exc)])
 
         def done(result) -> None:
             self._spinner.stop()

@@ -28,18 +28,28 @@ class FetchResult:
         return bool(self.notes)
 
 
+def _safe_url(url: str) -> str:
+    """Only http(s) links are opened from news items."""
+    return url if url.startswith(("https://", "http://")) else ""
+
+
 def fetch_news(game: SteamGame, count: int = 3) -> list[PatchNote]:
     url = (
         "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
         f"?appid={game.app_id}&count={count}&maxlength=800"
     )
-    request = urllib.request.Request(url, headers={"User-Agent": "Patchroll/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Patchroll"})
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             payload = json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as exc:
+    except Exception as exc:  # noqa: BLE001 — URLError, RemoteDisconnected, ConnectionReset, bad UTF-8…
         raise RuntimeError(f"{game.name}: {exc}") from exc
-    items = payload.get("appnews", {}).get("newsitems", [])
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"{game.name}: unexpected Steam API response")
+    appnews = payload.get("appnews")
+    items = appnews.get("newsitems", []) if isinstance(appnews, dict) else []
+    if not isinstance(items, list):
+        items = []
     notes: list[PatchNote] = []
     for item in items:
         if not isinstance(item, dict):
@@ -49,7 +59,7 @@ def fetch_news(game: SteamGame, count: int = 3) -> list[PatchNote]:
                 game=game.name,
                 title=str(item.get("title") or "Update"),
                 body=str(item.get("contents") or "").strip(),
-                url=str(item.get("url") or ""),
+                url=_safe_url(str(item.get("url") or "")),
             )
         )
     return notes
