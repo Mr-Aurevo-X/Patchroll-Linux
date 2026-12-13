@@ -29,7 +29,10 @@
         "install -Dm755 packaging/flatpak/mraurevox-patchroll.in ${FLATPAK_DEST}/bin/mraurevox-patchroll",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.patchroll.desktop",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.patchroll.metainfo.xml",
-        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.patchroll.png"
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.patchroll.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.mraurevox.patchroll.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.mraurevox.patchroll.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.patchroll.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.mraurevox.patchroll.svg"
       ],
       "sources": [
         {
