@@ -8,6 +8,10 @@ Patch notes and news for the games installed in your Steam library.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20%7C%20Flatpak-informational?style=flat-square)
 
+![Patchroll: main window](docs/screenshots/patchroll.png)
+
+*Main window. Example screenshot: all the data shown is made up, nothing in it is real.*
+
 ## Features
 
 - Lists your installed Steam games and fetches their latest news from the public Steam Web API.
